@@ -1,5 +1,6 @@
 #include "GameData.h"
 #include <iostream>
+#include <fstream>
 
 // Calculates the force of gravity based on mass, distance, and the gravity constant.
 double calcGravity(double mass, double distance) {
@@ -115,6 +116,25 @@ Body* closestToPoint(GameState* state, Vector2D location) {
 
 // Fills a play area with systems.
 void generatePlaySpace(double systemRad, double systemPad, int seed, GameState* state) {
+	// Read in needed data
+	// Here a great variety of morbid symptoms appear
+
+	// read in body names
+	std::vector<std::string> namesList;
+	std::ifstream fileStream;
+	fileStream.open("BodyNames.txt");
+	if (fileStream.is_open()) {
+		std::string readInLine;
+		while (std::getline(fileStream, readInLine)) {
+			namesList.push_back(readInLine);
+		}
+	}
+	else {
+		std::cout << "Error could not read file body names\n";
+	}
+	fileStream.close();
+
+	// Generate the system
 	for (double y = -AREASIZE + systemRad; y < AREASIZE; y = y + 2*systemRad + systemPad) {
 		for (double x = -AREASIZE + systemRad; x < AREASIZE; x = x + 2*systemRad + systemPad) {
 			randSystemAt(Vector2D(x,y), seed++, state, systemRad);
@@ -135,13 +155,16 @@ void generatePlaySpace(double systemRad, double systemPad, int seed, GameState* 
 			}
 		}
 
+		std::string cityName = namesList.back();
+		namesList.pop_back();
+		namesList.insert(namesList.begin(), cityName);
 		if (!cityFail) {
 			if (i % 2 == 0) { // sets producers and consumers
-				state->cities.push_back(new City(1, 1000, newID, tiedBody));
+				state->cities.push_back(new City(1, 1000, newID, tiedBody, cityName));
 
 			}
 			else {
-				state->cities.push_back(new City(-1, 1000, newID, tiedBody));
+				state->cities.push_back(new City(-1, 1000, newID, tiedBody, cityName));
 			}
 		}
 	}

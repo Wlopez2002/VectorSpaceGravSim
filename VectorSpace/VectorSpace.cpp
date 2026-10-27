@@ -39,7 +39,8 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     SDL_SetRenderScale(renderer, WINSCALE, WINSCALE);
 
     SDL_StartTextInput(window);
-    
+
+    /* load resources*/
     SDL_Surface* textBMPSurf = SDL_LoadBMP("Resources/font.bmp");
     letterTexture = SDL_CreateTextureFromSurface(renderer, textBMPSurf);
     if (!letterTexture) {
@@ -91,6 +92,7 @@ void SDL_AppQuit(void* appstate, SDL_AppResult result)
 
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+    SDL_DestroyTexture(letterTexture);
     
 }
 
@@ -590,7 +592,9 @@ void renderGame(GameState* gameState) {
         double dist = (body->location - gameState->player->getLocation()).magnitude() - body->radius;
         if (dist < WINLENGTH) { // check if the body can be seen by the player
             drawCity(renderer, body->location.x - pxoffset, body->location.y - pyoffset, body->radius);
-            int screenx; int screeny;
+            // draw the city name
+            renderText(city->getName(), body->location.x - pxoffset, -16 + body->location.y - pyoffset, 12, 14);
+
             //if (gameState->debugMode) {
                 renderText(std::to_string(city->getID()), body->location.x - pxoffset, body->location.y - pyoffset, 12, 12);
                 renderText(std::to_string(city->getpcPS()), body->location.x - pxoffset, 12 + body->location.y - pyoffset, 12, 12);

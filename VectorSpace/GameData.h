@@ -5,6 +5,7 @@
 #pragma once
 #include <vector>
 #include <iostream>
+#include <fstream>
 #include <math.h>
 
 #include "BSLA.h"
@@ -199,13 +200,16 @@ protected:
 	float currentStorage = 0;
 	int cityID = -1;
 	Body* tiedBody = nullptr;
+	std::string cityName = "NULL";
 public:
-	City(float pcps, int sl, int id, Body* tb) {
+	City(float pcps, int sl, int id, Body* tb, std::string name) {
 		pcPS = pcps;
 		storageLimit = sl;
 		tiedBody = tb;
 		cityID = id;
+		cityName = name;
 	}
+	std::string getName() { return cityName; }
 	float getpcPS() { return pcPS; }
 	float getStorageLimit() { return storageLimit; }
 	float getCurStorage() { return currentStorage; }
