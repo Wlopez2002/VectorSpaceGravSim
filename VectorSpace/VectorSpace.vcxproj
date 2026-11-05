@@ -149,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="BodyNames.txt" />
+    <Text Include="config.txt" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resources\font.bmp" />

@@ -43,6 +43,9 @@
     <Text Include="BodyNames.txt">
       <Filter>Resource Files</Filter>
     </Text>
+    <Text Include="config.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resources\font.bmp">

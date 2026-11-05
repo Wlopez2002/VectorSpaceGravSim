@@ -469,6 +469,8 @@ private:
 	Body* lastCollided = nullptr;
 	Entity* entityLockedOn = nullptr;
 	float lockOnLead = 30.0;
+	// cargo
+	float cargoCount = 0.0;
 public:
 	int damage(int dam, GameState* state) {
 		health -= dam;
@@ -480,6 +482,7 @@ public:
 	}
 	int getHealth() { return health; }
 	float getLockOnLead() { return lockOnLead; }
+	float getCargoCount() { return cargoCount; }
 	Vector2D getSpeed() { return speed; }
 	Vector2D getLocation() { return location; }
 	Vector2D getGravDelta() { return gravDelta; }
@@ -512,6 +515,23 @@ public:
 	}
 	bool lockonClosest(GameState* state, float maxRange);
 	void unlockLockon() { entityLockedOn = nullptr; }
+	void attemptPickupCargo(GameState* state) {
+		City* tradeCity = nullptr;
+		// check if close to a city that is exporting
+		for (auto city : state->cities) {
+			if (city->getpcPS() > 0) { // if exporting
+				if ((city->getTiedBody()->location - location).magnitude() < 10 + city->getTiedBody()->radius + 10) { // if close enough to trade with the city
+					tradeCity = city;
+				}
+			}
+		}
+
+		// make the trade
+		if (tradeCity == nullptr) {
+			return;
+		}
+		cargoCount += tradeCity->take(100 * state->deltaT);
+	}
 	void incrementThrust(double incr) {
 		thrust += incr;
 		if (thrust > 4000) {

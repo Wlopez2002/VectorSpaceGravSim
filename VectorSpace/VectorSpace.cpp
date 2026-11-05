@@ -200,6 +200,10 @@ SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event)
             gameState->player->setThrustDir(0);
         }
 
+        if (key_board_state[SDL_SCANCODE_X]) {
+            gameState->player->attemptPickupCargo(gameState);
+        }
+
         if (key_board_state[SDL_SCANCODE_DOWN]) {
             gameState->player->lockonClosest(gameState, 400);
         }
@@ -609,13 +613,14 @@ void renderGame(GameState* gameState) {
         renderText("Player Location" + gameState->player->getLocation().toString(), 10, 10, 12, 12);
         renderText("Player Speed   " + gameState->player->getSpeed().toString(), 10, 30, 12, 12);
         renderText("Gravity Vector " + gameState->player->getGravDelta().toString(), 10, 50, 12, 12);
-        renderText("Movement Vector" + gameState->player->getPlayerDelta().toString(), 10, 70, 12, 12);
-        renderText("Thrust " + std::to_string(gameState->player->getThrust()), 10, 90, 12, 12);
-        renderText("Player Health " + std::to_string(gameState->player->getHealth()), 10, 110, 12, 12);
-        renderText("WinHeight " + std::to_string(WINHEIGHT), 10, 130, 12, 12);
-        renderText("WinLength " + std::to_string(WINLENGTH), 10, 150, 12, 12);
-        renderText("Entity Count " + std::to_string(gameState->entities.size()), 10, 170, 12, 12);
-        renderText("Lockon Lead " + std::to_string(gameState->player->getLockOnLead()), 10, 190, 12, 12);
+        renderText("Cargo   " + std::to_string(gameState->player->getCargoCount()), 10, 70, 12, 12);
+        renderText("Movement Vector" + gameState->player->getPlayerDelta().toString(), 10, 90, 12, 12);
+        renderText("Thrust " + std::to_string(gameState->player->getThrust()), 10, 110, 12, 12);
+        renderText("Player Health " + std::to_string(gameState->player->getHealth()), 10, 130, 12, 12);
+        renderText("WinHeight " + std::to_string(WINHEIGHT), 10, 150, 12, 12);
+        renderText("WinLength " + std::to_string(WINLENGTH), 10, 170, 12, 12);
+        renderText("Entity Count " + std::to_string(gameState->entities.size()), 10, 190, 12, 12);
+        renderText("Lockon Lead " + std::to_string(gameState->player->getLockOnLead()), 10, 210, 12, 12);
         renderText("Dt " + std::to_string(gameState->deltaT), 10, 750, 12, 12);
         if (gameState->player->isParked()) {
             renderText("parked = true", 600, 5, 12, 12);
@@ -634,6 +639,7 @@ void renderGame(GameState* gameState) {
         renderText("Location " + gameState->player->getLocation().toString(), 10, 10, 12, 12);
         renderText("Thrust   " + std::to_string(gameState->player->getThrust()), 10, 30, 12, 12);
         renderText("Health   " + std::to_string(gameState->player->getHealth()), 10, 50, 12, 12);
+        renderText("Cargo   " + std::to_string(gameState->player->getCargoCount()), 10, 70, 12, 12);
     }
     
 
