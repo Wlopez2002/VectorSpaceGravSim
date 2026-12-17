@@ -435,6 +435,7 @@ bool update(GameState* gameState) {
         cleaner(gameState);
         break;
     case StageEventHandle: // events that occur in play
+        // TODO: make this more robust and add ui
         if (!gameState->eventStack.empty()) {
             std::string currentEvent = gameState->eventStack.back();
             std::cout << currentEvent << "\n";
