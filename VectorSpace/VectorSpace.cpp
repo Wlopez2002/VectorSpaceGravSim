@@ -50,6 +50,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     SDL_DestroySurface(textBMPSurf);
 
     /* read config */
+    // TODO finish
     std::ifstream fileStream;
     fileStream.open("BodyNames.txt");
     if (fileStream.is_open()) {
@@ -425,15 +426,23 @@ bool update(GameState* gameState) {
         }
         gameState->player->update(gameState);
 
-        // events
+        // move to event handle
+        if (!gameState->eventStack.empty()) {
+            gameState->curState = StageEventHandle;
+        }
+
+        // cleanup
+        cleaner(gameState);
+        break;
+    case StageEventHandle: // events that occur in play
         if (!gameState->eventStack.empty()) {
             std::string currentEvent = gameState->eventStack.back();
             std::cout << currentEvent << "\n";
             gameState->eventStack.pop_back();
         }
-
-        // cleanup
-        cleaner(gameState);
+        else {
+            gameState->curState = StagePlay;
+        }
         break;
     default:
         break;

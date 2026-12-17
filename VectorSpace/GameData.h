@@ -41,7 +41,7 @@ double randBodyOrbiting(Body* toOrbit, int seed, GameState* state, double distan
 static std::vector<double> taylorDSin = { 1.0, 0, -1.0 / 2, 0, 1.0 / 24, 0, -1.0 / 720, 0, 1.0 / 40320, 0, -1.0 / 3628800 };
 static std::vector<double> tayloyDCos = { 0, -1.0, 0, 1.0 / 6, 0, -1.0 / 120, 0, 1.0 / 5040, 0, -1.0 / 362880 };
 
-enum Stage {StageStart, StagePlay, StateMenu};
+enum Stage {StageStart, StagePlay, StageMenu, StageEventHandle};
 
 // This structure contains all data needed to run the game
 struct GameState {
@@ -243,6 +243,7 @@ public:
 		}
 	}
 };
+
 
 // The class represting things that navigate the a world of bodies.
 class NavigationObject {
