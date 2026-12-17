@@ -49,6 +49,20 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     }
     SDL_DestroySurface(textBMPSurf);
 
+    /* read config */
+    std::ifstream fileStream;
+    fileStream.open("BodyNames.txt");
+    if (fileStream.is_open()) {
+        std::string readInLine;
+        while (std::getline(fileStream, readInLine)) {
+            
+        }
+    }
+    else {
+        std::cout << "Error config file missing or unreadable\n";
+    }
+    fileStream.close();
+
     GameState* gameState = new GameState;
     gameState->resetFlag = false;
     gameState->gamePause = false;

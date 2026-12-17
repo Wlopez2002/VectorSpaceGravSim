@@ -244,8 +244,6 @@ public:
 	}
 };
 
-
-// TODO: this class is being experimented with and is subject to frequent changes
 // The class represting things that navigate the a world of bodies.
 class NavigationObject {
 protected:
