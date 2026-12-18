@@ -52,13 +52,50 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     /* read config */
     // TODO finish
     std::ifstream fileStream;
-    fileStream.open("BodyNames.txt");
+    fileStream.open("config.txt");
     if (fileStream.is_open()) {
         std::string readInLine;
         while (std::getline(fileStream, readInLine)) {
-            
+            std::vector<std::string> lineAsWords;
+            std::string curWord = "";
+            for (int i = 0; i < readInLine.size(); i++) {
+                char curChar = readInLine[i];
+                if (curChar == ' ') {
+                    lineAsWords.push_back(curWord);
+                    curWord = "";
+                }
+                else {
+                    curWord += curChar;
+                }
+            }
+            lineAsWords.push_back(curWord);
+
+            // TODO: fill this out with more options
+            // also put this parsing into a function so it doesn't visualy bloat the init
+            while (!lineAsWords.empty()) {
+                std::string word = lineAsWords[0];
+                lineAsWords.erase(lineAsWords.begin());
+                if (word == "##") {
+                    continue;
+                }
+                else if (word == "AreaSize") {
+                    std::string valueAsString = lineAsWords[0];
+                    lineAsWords.erase(lineAsWords.begin());
+                    AREASIZE = std::stoi(valueAsString);
+                    std::cout << "Setting area size to " << AREASIZE << "\n";
+                }
+                else if (word == "Gravity") {
+                    std::string valueAsString = lineAsWords[0];
+                    lineAsWords.erase(lineAsWords.begin());
+                    GCONST = std::stod(valueAsString);
+                    std::cout << "Setting gravity constant to " << GCONST << "\n";
+                }
+
+            }
+            std::cout << "\n";
         }
     }
+
     else {
         std::cout << "Error config file missing or unreadable\n";
     }

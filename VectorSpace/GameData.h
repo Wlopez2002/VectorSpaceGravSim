@@ -22,8 +22,10 @@ class EntityCargo;
 class EntityPirate;
 class Projectile;
 
-static const double GCONST = 2000.0; // Gravity constant
-static const double AREASIZE = 8000; // the size of an area
+// TODO: these values should be in a struct
+// that we read config data into
+static double GCONST = 2000.0; // Gravity constant
+static double AREASIZE = 8000; // the size of an area
 
 // See GameData.cpp for descriptions.
 double calcGravity(double mass, double distance);
